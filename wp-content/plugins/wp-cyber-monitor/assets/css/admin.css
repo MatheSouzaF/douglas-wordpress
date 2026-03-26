@@ -1,0 +1,118 @@
+.wpcm-wrap { max-width: 1200px; }
+
+.wpcm-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin: 20px 0;
+    padding: 15px;
+    background: #fff;
+    border: 1px solid #ccd0d4;
+    border-radius: 4px;
+}
+
+.wpcm-status {
+    margin-left: 10px;
+    font-style: italic;
+    color: #666;
+}
+
+.wpcm-score-card {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    padding: 25px;
+    background: #fff;
+    border: 1px solid #ccd0d4;
+    border-radius: 4px;
+    margin-bottom: 20px;
+}
+
+.wpcm-score {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    font-weight: 700;
+    color: #fff;
+    flex-shrink: 0;
+}
+.score-good { background: #27ae60; }
+.score-medium { background: #f39c12; }
+.score-bad { background: #e74c3c; }
+
+.wpcm-score-meta p { margin: 4px 0; }
+
+.wpcm-counters {
+    display: flex;
+    gap: 15px;
+    margin-left: auto;
+}
+.wpcm-counters .counter {
+    padding: 10px 20px;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 14px;
+    text-align: center;
+}
+.counter.critical { background: #fde8e8; color: #e74c3c; }
+.counter.warning { background: #fff8e1; color: #e67e22; }
+.counter.info { background: #e8f4fd; color: #2980b9; }
+
+.wpcm-modules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.wpcm-module-card {
+    background: #fff;
+    border: 1px solid #ccd0d4;
+    border-radius: 4px;
+    padding: 15px;
+    border-left: 4px solid #27ae60;
+}
+.wpcm-module-card.status-critical { border-left-color: #e74c3c; }
+.wpcm-module-card.status-warning { border-left-color: #f39c12; }
+.wpcm-module-card.status-error { border-left-color: #e74c3c; }
+
+.wpcm-module-card h3 { margin: 0 0 8px; font-size: 14px; }
+.wpcm-module-card p { margin: 5px 0 0; color: #666; font-size: 13px; }
+
+.wpcm-module-card .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-size: 11px;
+    font-weight: 600;
+}
+.status-ok .badge { background: #d4edda; color: #27ae60; }
+.status-critical .badge { background: #fde8e8; color: #e74c3c; }
+.status-warning .badge { background: #fff8e1; color: #e67e22; }
+.status-error .badge { background: #fde8e8; color: #e74c3c; }
+
+.wpcm-badge {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 3px;
+    font-size: 11px;
+    font-weight: 700;
+}
+.wpcm-badge-critical { background: #e74c3c; color: #fff; }
+.wpcm-badge-warning { background: #f39c12; color: #fff; }
+.wpcm-badge-info { background: #3498db; color: #fff; }
+
+.wpcm-empty {
+    padding: 40px;
+    text-align: center;
+    background: #fff;
+    border: 1px solid #ccd0d4;
+    border-radius: 4px;
+    color: #666;
+}
+
+.wpcm-loading { opacity: 0.6; pointer-events: none; }

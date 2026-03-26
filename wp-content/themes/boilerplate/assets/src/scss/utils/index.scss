@@ -1,7 +1,7 @@
-@import './grid';
-@import './typography';
-@import './alignments';
-@import './display';
-@import './text-alignments';
-@import './spacings';
-@import './spacings-pages';
+@forward './grid';
+@forward './typography';
+@forward './alignments';
+@forward './display';
+@forward './text-alignments';
+@forward './spacings';
+@forward './spacings-pages';

@@ -1,14 +1,14 @@
 // Global
-@import './global';
+@use './global';
 
 //Templates Section
-@import './templates/';
+@use './templates/index';
 
 // Utils
-@import './utils';
+@use './utils';
 
 // Base
-@import './base/base';
+@use './base/base';
 
 
 // Não incluir pages diretamente no main.css. Deverá ser puxada em cada página utilizando enqueue_style(), puxando da pasta dist

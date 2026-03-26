@@ -1,4 +1,5 @@
 @use "sass:math";
+@use "../global/breakpoints" as *;
 
 $grid-columns: 12;
 $grid-sm-columns: 6;

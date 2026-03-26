@@ -1,4 +1,4 @@
-@import '../../global/breakpoints';
-@import '../../global/colors';
+@use '../../global/breakpoints' as *;
+@use '../../global/colors' as *;
 body.page-template-homepage {
 }

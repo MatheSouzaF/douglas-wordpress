@@ -29,7 +29,9 @@ module.exports = deepMerge({
 	},
 
 	options: {
-		sass: {},
+		sass: {
+			silenceDeprecations: ['legacy-js-api']
+		},
 		autoprefixer: {
 			overrideBrowserslist: [
 				'last 2 version',
