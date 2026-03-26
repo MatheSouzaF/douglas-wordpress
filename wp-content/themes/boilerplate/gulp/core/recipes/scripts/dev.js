@@ -11,9 +11,6 @@ var gulpIf = require('gulp-if');
 // utils
 var deepMerge = require('../../utils/deepMerge');
 var logStats = require('../../utils/webpackLogStats');
-var notifaker = require('../../utils/notifaker');
-var pumped = require('../../utils/pumped');
-var notify = require('gulp-notify');
 
 // config
 var config = require('../../config/scripts');
@@ -40,7 +37,6 @@ module.exports = function () {
 				// reload browser-sync when
 				// a package is updated
 				browserSync.reload();
-				notifaker(pumped('JS Packaged'));
 			})
 		)
 		.pipe(

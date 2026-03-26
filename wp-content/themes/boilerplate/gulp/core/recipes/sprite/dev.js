@@ -5,13 +5,10 @@ var svgmin      = require('gulp-svgmin');
 var log 		= require('fancy-log');
 var path        = require('path');
 var mergeStream = require('merge-stream');
-var notify      = require('gulp-notify');
 var browserSync = require('browser-sync');
 
 // utils
 var getFolders  = require('../../utils/getFolders');
-var pumped      = require('../../utils/pumped');
-
 // config
 var config      = require('../../config/sprite');
 
@@ -31,9 +28,6 @@ function spriteTask(name, src) {
 		.pipe(svgSprite(config.options.svgSprite(name)))
 
 		.on('error', function(error) {
-			notify({
-				"message": "Error on Sprite creation"
-			});
 			log.error(error);
 		})
 
@@ -57,10 +51,5 @@ module.exports = function () {
 	var root = spriteTask('default', path.join(config.paths.src, '/*.svg'));
 
 	return mergeStream(subDirs, root)
-		.pipe(notify({
-			"message": pumped("Svg Sprites Generated"),
-			"onLast": true
-		}))
-
 		.on('end', browserSync.reload);
 };

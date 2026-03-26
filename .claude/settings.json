@@ -2,7 +2,8 @@
   "permissions": {
     "allow": [
       "Bash(npx gulp:*)",
-      "Bash(npm --version)"
+      "Bash(npm --version)",
+      "Bash(grep -n \"notify\\\\|pumped\\\\|gulp-notify\" /home/curl/boilerplate/boilerplate-2024/wp-content/themes/boilerplate/gulp/core/recipes/**/*.js)"
     ]
   }
 }

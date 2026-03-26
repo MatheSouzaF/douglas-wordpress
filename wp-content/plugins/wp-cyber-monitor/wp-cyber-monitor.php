@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name: WP Cyber Monitor
+ * Plugin Name: Dz Cyber Monitor
  * Plugin URI: https://dzigual.com.br
  * Description: Agente automatizado de monitoramento de seguranca, performance e conformidade para WordPress.
  * Version: 1.0.0

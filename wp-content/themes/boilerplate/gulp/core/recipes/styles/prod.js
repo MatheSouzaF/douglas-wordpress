@@ -4,11 +4,6 @@ var sass         = require('gulp-sass')(require('sass'));
 var autoprefixer = require('autoprefixer');
 var cssnano      = require('cssnano');
 var postcss      = require('gulp-postcss');
-var notify       = require('gulp-notify');
-
-// utils
-var pumped       = require('../../utils/pumped');
-
 // config
 var config       = require('../../config/styles');
 
@@ -30,9 +25,5 @@ module.exports = function () {
 
 		.pipe(postcss(plugins))
 
-		.pipe(gulp.dest(config.paths.dest))
-		.pipe(notify({
-			"message": pumped("SCSS Compiled & Minified."),
-			"onLast": true
-		}));
+		.pipe(gulp.dest(config.paths.dest));
 };

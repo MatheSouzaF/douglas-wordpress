@@ -4,14 +4,12 @@ var plumber = require('gulp-plumber');
 var named = require('vinyl-named');
 var webpack = require('webpack');
 var gulpWebpack = require('webpack-stream');
-var notify = require('gulp-notify');
 var rename = require('gulp-rename');
 var concat = require('gulp-concat');
 var gulpIf = require('gulp-if');
 
 // utils
 var deepMerge = require('../../utils/deepMerge');
-var pumped = require('../../utils/pumped');
 
 // config
 var config = require('../../config/scripts');
@@ -41,9 +39,5 @@ module.exports = function () {
         rename({ suffix: ".min" })
       )
     )
-    .pipe(gulp.dest(config.paths.dest))
-    .pipe(notify({
-      "message": pumped("JS Compiled & Minified!"),
-      "onLast": true
-    }));
+    .pipe(gulp.dest(config.paths.dest));
 };
