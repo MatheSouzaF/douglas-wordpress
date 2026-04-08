@@ -52,27 +52,50 @@ class WPCM_Report {
         $html .= '</table>';
         $html .= '</div>';
 
-        // Alerts by severity
-        $alert_groups = [
-            'critical' => [ 'label' => 'Alertas Criticos', 'class' => 'alert-critical' ],
-            'warning'  => [ 'label' => 'Avisos', 'class' => 'alert-warning' ],
-            'info'     => [ 'label' => 'Informativos', 'class' => 'alert-info' ],
+        // Alerts grouped by responsibility then severity
+        $infra_modules = [ 'security', 'availability' ];
+
+        $responsibility_groups = [
+            'wordpress' => [ 'label' => 'WordPress', 'badge_bg' => '#21759b', 'badge_label' => 'WordPress' ],
+            'infra'     => [ 'label' => 'Infraestrutura / Servidor', 'badge_bg' => '#8e44ad', 'badge_label' => 'Infra' ],
         ];
 
-        foreach ( $alert_groups as $level => $config ) {
-            $alerts = array_filter( $report['alerts'] ?? [], fn( $a ) => $a['level'] === $level );
-            if ( empty( $alerts ) ) continue;
+        $html .= '<style>.resp-badge{display:inline-block;padding:2px 8px;border-radius:3px;font-size:11px;font-weight:bold;color:#fff;margin-right:6px;vertical-align:middle}</style>';
+
+        $alert_classes = [
+            'critical' => 'alert-critical',
+            'warning'  => 'alert-warning',
+            'info'     => 'alert-info',
+        ];
+
+        foreach ( $responsibility_groups as $resp_key => $resp_config ) {
+            $resp_alerts = array_filter(
+                $report['alerts'] ?? [],
+                fn( $a ) => $resp_key === 'infra'
+                    ? in_array( $a['module'] ?? '', $infra_modules, true )
+                    : ! in_array( $a['module'] ?? '', $infra_modules, true )
+            );
+
+            if ( empty( $resp_alerts ) ) continue;
 
             $html .= '<div class="section">';
-            $html .= "<h2>{$config['label']}</h2>";
+            $html .= "<h2>{$resp_config['label']}</h2>";
 
-            foreach ( $alerts as $alert ) {
+            foreach ( $resp_alerts as $alert ) {
+                $level  = $alert['level'] ?? 'info';
                 $module = esc_html( $alert['module'] ?? '' );
-                $desc = esc_html( $alert['description'] ?? '' );
+                $desc   = esc_html( $alert['description'] ?? '' );
                 $action = esc_html( $alert['action'] ?? '' );
+                $css    = $alert_classes[ $level ] ?? 'alert-info';
 
-                $html .= "<div class=\"alert {$config['class']}\">";
+                $evidence = esc_html( $alert['evidence'] ?? '' );
+
+                $html .= "<div class=\"alert {$css}\">";
+                $html .= "<span class=\"resp-badge\" style=\"background:{$resp_config['badge_bg']}\">{$resp_config['badge_label']}</span>";
                 $html .= "<span class=\"module-badge\">{$module}</span> {$desc}";
+                if ( $evidence ) {
+                    $html .= "<div class=\"action\" style=\"color:#555\">Evidencia: {$evidence}</div>";
+                }
                 if ( $action ) {
                     $html .= "<div class=\"action\">Acao: {$action}</div>";
                 }
@@ -120,27 +143,38 @@ class WPCM_Report {
         $md .= "- **Criticos:** " . ( $counts['critical'] ?? 0 ) . " | **Avisos:** " . ( $counts['warning'] ?? 0 ) . " | **Info:** " . ( $counts['info'] ?? 0 ) . "\n\n";
         $md .= "---\n\n";
 
-        // Alerts grouped by severity
-        $groups = [
-            'critical' => [ 'icon' => '🔴', 'title' => 'ALERTAS CRITICOS — Acao Imediata' ],
-            'warning'  => [ 'icon' => '🟡', 'title' => 'AVISOS — Atencao Necessaria' ],
-            'info'     => [ 'icon' => '🔵', 'title' => 'INFORMATIVOS' ],
+        // Alerts grouped by responsibility then severity
+        $infra_modules = [ 'security', 'availability' ];
+
+        $responsibility_groups = [
+            'wordpress' => [ 'icon' => '🔵', 'title' => 'WordPress' ],
+            'infra'     => [ 'icon' => '🟣', 'title' => 'Infraestrutura / Servidor' ],
         ];
 
-        foreach ( $groups as $level => $config ) {
-            $alerts = array_filter( $report['alerts'] ?? [], fn( $a ) => $a['level'] === $level );
-            if ( empty( $alerts ) ) continue;
+        $level_icons = [ 'critical' => '🔴', 'warning' => '🟡', 'info' => '⚪' ];
 
-            $md .= "## {$config['icon']} {$config['title']}\n\n";
+        foreach ( $responsibility_groups as $resp_key => $resp_config ) {
+            $resp_alerts = array_filter(
+                $report['alerts'] ?? [],
+                fn( $a ) => $resp_key === 'infra'
+                    ? in_array( $a['module'] ?? '', $infra_modules, true )
+                    : ! in_array( $a['module'] ?? '', $infra_modules, true )
+            );
+
+            if ( empty( $resp_alerts ) ) continue;
+
+            $md .= "## {$resp_config['icon']} {$resp_config['title']}\n\n";
 
             $i = 1;
-            foreach ( $alerts as $alert ) {
-                $module = strtoupper( $alert['module'] ?? '' );
-                $desc   = $alert['description'] ?? '';
+            foreach ( $resp_alerts as $alert ) {
+                $level    = $alert['level'] ?? 'info';
+                $module   = strtoupper( $alert['module'] ?? '' );
+                $desc     = $alert['description'] ?? '';
                 $evidence = $alert['evidence'] ?? '';
-                $action = $alert['action'] ?? '';
+                $action   = $alert['action'] ?? '';
+                $icon     = $level_icons[ $level ] ?? '⚪';
 
-                $md .= "### {$i}. [{$module}] {$desc}\n\n";
+                $md .= "### {$i}. {$icon} [{$module}] {$desc}\n\n";
 
                 if ( $evidence ) {
                     $md .= "**Evidencia:** {$evidence}\n\n";
