@@ -33,16 +33,26 @@ class WPCM_Email {
             'From: WP Cyber Monitor <' . get_option( 'admin_email' ) . '>',
         ];
 
-        // Attach Markdown report with alerts and fixes
-        $md_content = WPCM_Report::to_markdown( $report );
+        // Attach Markdown report (optional — skipped if uploads dir is not writable)
+        $attachments = [];
+        $md_path = null;
         $upload_dir = wp_upload_dir();
-        $md_path = $upload_dir['basedir'] . '/wpcm-relatorio-' . gmdate( 'Y-m-d-His' ) . '.md';
-        file_put_contents( $md_path, $md_content );
+        if ( wp_is_writable( $upload_dir['basedir'] ) ) {
+            $md_content = WPCM_Report::to_markdown( $report );
+            $md_path = $upload_dir['basedir'] . '/wpcm-relatorio-' . gmdate( 'Y-m-d-His' ) . '.md';
+            if ( file_put_contents( $md_path, $md_content ) !== false ) {
+                $attachments[] = $md_path;
+            } else {
+                $md_path = null;
+            }
+        }
 
-        $sent = wp_mail( $recipients, $subject, $html, $headers, [ $md_path ] );
+        $sent = wp_mail( $recipients, $subject, $html, $headers, $attachments );
 
         // Clean up temp file
-        @unlink( $md_path );
+        if ( $md_path ) {
+            @unlink( $md_path );
+        }
 
         return $sent;
     }

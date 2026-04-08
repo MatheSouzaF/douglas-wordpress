@@ -111,18 +111,32 @@ class WPCM_Admin {
         }
 
         // Get the last report or run a new scan
-        $last = WPCM_Report::get_last( 1 );
-        if ( empty( $last ) ) {
-            $report = WPCM_Scanner::run( 'manual' );
-        } else {
-            $report = json_decode( $last[0]['report_json'], true );
-        }
+        $last   = WPCM_Report::get_last( 1 );
+        $report = empty( $last )
+            ? WPCM_Scanner::run( 'manual' )
+            : json_decode( $last[0]['report_json'], true );
+
+        $settings     = get_option( 'wpcm_settings', [] );
+        $emails_raw   = $settings['alert_emails'] ?? get_option( 'admin_email' );
+        $recipients   = array_filter( array_map( 'trim', explode( "\n", $emails_raw ) ) );
+        $upload_dir   = wp_upload_dir();
+        $upload_writable = wp_is_writable( $upload_dir['basedir'] );
 
         $sent = WPCM_Email::send_report( $report );
+
         if ( $sent ) {
             wp_send_json_success( 'Relatorio enviado com sucesso' );
         } else {
-            wp_send_json_error( 'Falha ao enviar relatorio. Verifique os emails configurados.' );
+            $debug = [];
+            $debug[] = empty( $recipients )
+                ? 'Nenhum email configurado em Configuracoes > Emails para Alertas'
+                : 'Destinatarios: ' . implode( ', ', $recipients );
+            if ( ! $upload_writable ) {
+                $debug[] = 'Diretorio de uploads sem permissao de escrita (necessario para anexo .md)';
+            }
+            $debug[] = 'Verifique se o WordPress consegue enviar emails (use um plugin SMTP)';
+
+            wp_send_json_error( implode( ' | ', $debug ) );
         }
     }
 
@@ -163,12 +177,32 @@ class WPCM_Admin {
                 </div>
             </div>
 
+            <?php
+            // Index global alerts by module for accurate card counts
+            $alerts_by_module = [];
+            foreach ( $last['alerts'] ?? [] as $a ) {
+                $mod_key = $a['module'] ?? '';
+                $alerts_by_module[ $mod_key ][] = $a;
+            }
+            ?>
             <div class="wpcm-modules-grid">
                 <?php foreach ( $last['modules'] ?? [] as $mod ) : ?>
+                <?php
+                $mod_key     = $mod['module'] ?? '';
+                $mod_alerts  = $alerts_by_module[ $mod_key ] ?? [];
+                $n_critical  = count( array_filter( $mod_alerts, fn( $a ) => $a['level'] === 'critical' ) );
+                $n_warning   = count( array_filter( $mod_alerts, fn( $a ) => $a['level'] === 'warning' ) );
+                $n_info      = count( array_filter( $mod_alerts, fn( $a ) => $a['level'] === 'info' ) );
+                ?>
                 <div class="wpcm-module-card status-<?php echo esc_attr( $mod['status'] ?? 'ok' ); ?>">
-                    <h3><?php echo esc_html( $mod['label'] ?? $mod['module'] ); ?></h3>
+                    <h3><?php echo esc_html( $mod['label'] ?? $mod_key ); ?></h3>
                     <span class="badge"><?php echo esc_html( strtoupper( $mod['status'] ?? 'ok' ) ); ?></span>
-                    <p><?php echo count( $mod['alerts'] ?? [] ); ?> alerta(s)</p>
+                    <p>
+                        <?php if ( $n_critical ) : ?><span style="color:#e74c3c;font-weight:bold"><?php echo $n_critical; ?> critico(s)</span> <?php endif; ?>
+                        <?php if ( $n_warning ) : ?><span style="color:#f39c12"><?php echo $n_warning; ?> aviso(s)</span> <?php endif; ?>
+                        <?php if ( $n_info ) : ?><span style="color:#3498db"><?php echo $n_info; ?> info</span><?php endif; ?>
+                        <?php if ( ! $n_critical && ! $n_warning && ! $n_info ) : ?>Sem alertas<?php endif; ?>
+                    </p>
                 </div>
                 <?php endforeach; ?>
             </div>
@@ -178,8 +212,9 @@ class WPCM_Admin {
                 <thead>
                     <tr>
                         <th style="width:80px">Nivel</th>
-                        <th style="width:120px">Modulo</th>
+                        <th style="width:100px">Modulo</th>
                         <th>Descricao</th>
+                        <th>Evidencia</th>
                         <th>Acao Recomendada</th>
                     </tr>
                 </thead>
@@ -203,6 +238,7 @@ class WPCM_Admin {
                         </td>
                         <td><?php echo esc_html( $alert['module'] ?? '' ); ?></td>
                         <td><?php echo esc_html( $alert['description'] ?? '' ); ?></td>
+                        <td style="color:#666;font-size:12px"><?php echo esc_html( $alert['evidence'] ?? '' ); ?></td>
                         <td><?php echo esc_html( $alert['action'] ?? '' ); ?></td>
                     </tr>
                     <?php endforeach; ?>
