@@ -1,0 +1,9 @@
+{
+  "name": "Dz Cyber Monitor",
+  "slug": "wp-cyber-monitor",
+  "version": "1.2.0",
+  "download_url": "https://gitlab.dzigual.com.br/estevaourozdzigual/wp-cyber-monitor/-/archive/main/wp-cyber-monitor.zip",
+  "sections": {
+    "description": "Agente automatizado de monitoramento de segurança para WordPress."
+  }
+}
