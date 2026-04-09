@@ -124,3 +124,5 @@ final class WP_Cyber_Monitor {
 }
 
 WP_Cyber_Monitor::instance();
+
+    
