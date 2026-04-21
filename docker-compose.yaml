@@ -38,7 +38,7 @@ services:
     networks:
       - docker-network
     volumes:
-      - ./Docker/uploads.ini:/usr/local/etc/php/conf.d/php-phpmyadmin.ini
+      - ./Docker/uploads.ini:/usr/local/etc/php/conf.d/uploads.ini
 
   wpcli:
     depends_on:

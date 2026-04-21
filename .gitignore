@@ -13,15 +13,15 @@ wp-content/db.php
 .idea/*
 
 # Composer
-wp-content/themes/boilerplate/composer.phar
+wp-content/themes/douglas/composer.phar
 
 # Project
-wp-content/themes/boilerplate/.sass-cache
-wp-content/themes/boilerplate/assets/dist/
-wp-content/themes/boilerplate/bower_components/
-wp-content/themes/boilerplate/node_modules/
-wp-content/themes/boilerplate/yarn-error.log
-wp-content/themes/boilerplate/_RESSOURCES/
+wp-content/themes/douglas/.sass-cache
+wp-content/themes/douglas/assets/dist/
+wp-content/themes/douglas/bower_components/
+wp-content/themes/douglas/node_modules/
+wp-content/themes/douglas/yarn-error.log
+wp-content/themes/douglas/_RESSOURCES/
 
 # Arquivos do WSL
 *.Zone.Identifier
@@ -29,4 +29,4 @@ wp-content/themes/boilerplate/_RESSOURCES/
 **/*:[Zz]one.Identifier
 
 # Versionamento de build
-wp-content/themes/boilerplate/assets_version.php
+wp-content/themes/douglas/assets_version.php

@@ -1,0 +1,102 @@
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.lenis {
+  &.lenis-smooth {
+    scroll-behavior: auto;
+
+    [data-lenis-prevent] {
+      overscroll-behavior: contain;
+    }
+  }
+
+  &.lenis-stopped {
+    overflow: hidden;
+  }
+
+  &.lenis-scrolling iframe {
+    pointer-events: none;
+  }
+}
+
+.smooth-scroll {
+  width: 100vw;
+}
+#scroll-content {
+  position: relative;
+}
+.bg-modal {
+  background-color: rgba($color: #000000, $alpha: 0.8);
+}
+
+sup {
+  vertical-align: super;
+  font-size: 0.7em;
+  margin-right: 5px;
+}
+
+textarea {
+  word-wrap: break-word;
+}
+
+.d-none {
+  display: none !important;
+}
+/* === RESET & BASE === */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --black: #0a0a0a;
+  --dark: #111111;
+  --mid: #1e1e1e;
+  --surface: #252525;
+  --border: #2e2e2e;
+  --muted: #5a5a5a;
+  --silver: #8a8a8a;
+  --light: #c8c8c8;
+  --white: #f0eeeb;
+  --accent: #b8a98a; /* gold warm — único acento */
+  --accent-dim: rgba(184, 169, 138, 0.12);
+
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'DM Sans', system-ui, sans-serif;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: var(--font-sans);
+  font-weight: 300;
+  line-height: 1.7;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+a,
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}

@@ -101,14 +101,25 @@ function dequeue_jquery_migrate(&$scripts)
 }
 add_filter('wp_default_scripts', 'dequeue_jquery_migrate');
 
-// add SVG to allowed file uploads
+// add SVG and WebP to allowed file uploads
 function add_file_types_to_uploads($mime_types)
 {
-  $mime_types['svg'] = 'image/svg+xml';
+  $mime_types['svg']  = 'image/svg+xml';
+  $mime_types['webp'] = 'image/webp';
 
   return $mime_types;
 }
 add_action('upload_mimes', 'add_file_types_to_uploads', 1, 1);
+
+// enable WebP resizing support
+add_filter('wp_image_editors', function ($editors) {
+  return array_unique(array_merge(['WP_Image_Editor_Imagick'], $editors));
+});
+
+add_filter('image_editor_output_format', function ($formats) {
+  $formats['image/webp'] = 'image/webp';
+  return $formats;
+});
 
 //disable update emails
 add_filter('auto_plugin_update_send_email', '__return_false');
