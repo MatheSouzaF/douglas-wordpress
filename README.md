@@ -117,4 +117,4 @@ export { initDynamicModules };
 Execute o comando abaixo para o script `wpcli` estar disponível fora do container:
 ```bash
 docker exec wp core version
-```
+```# douglas-wordpress
